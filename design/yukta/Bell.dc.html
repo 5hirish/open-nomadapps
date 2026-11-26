@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bell, Yukta's kettlebell character</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{px}}; height: {{px}}; display: flex; align-items: center; justify-content: center;">
+<svg width="100%" height="100%" viewBox="0 0 200 200" role="img" aria-label="{{label}}">
+  <ellipse cx="{{shadow.cx}}" cy="188" rx="{{shadow.rx}}" ry="6" fill="#000000" opacity="{{shadowOpacity}}"></ellipse>
+  <g transform="{{moodTransform}}">
+    <g transform="{{shapeTransform}}">
+      <path d="{{handlePath}}" fill="{{c.handle}}"></path>
+      <path d="{{gripPath}}" fill="none" stroke="#F2A93B" stroke-width="17" opacity="{{o.grip}}"></path>
+      <path d="{{gripPath}}" fill="none" stroke="#C9811C" stroke-width="17" stroke-dasharray="2.5 7" opacity="{{o.grip}}"></path>
+      <path d="M58 176 C 34 160, 30 112, 56 88 C 72 72, 128 72, 144 88 C 170 112, 166 160, 142 176 Z" fill="{{c.body}}"></path>
+      <path d="M50 104 C 58 90, 72 82, 88 79" fill="none" stroke="{{c.rim}}" stroke-width="4" stroke-linecap="round" opacity="{{o.face}}"></path>
+      <rect x="58" y="172" width="84" height="10" rx="4" fill="{{c.base}}"></rect>
+    </g>
+    <g transform="{{eyeShift}}" opacity="{{o.face}}">
+      <g opacity="{{o.open}}">
+        <ellipse cx="{{eyeL}}" cy="{{eyeY}}" rx="{{eyeRx}}" ry="{{eyeRy}}" fill="#F3EEE4"></ellipse>
+        <ellipse cx="{{eyeR}}" cy="{{eyeY}}" rx="{{eyeRx}}" ry="{{eyeRy}}" fill="#F3EEE4"></ellipse>
+        <circle cx="{{pupilL}}" cy="{{pupilY}}" r="2.6" fill="#2F3136" opacity="{{o.pupils}}"></circle>
+        <circle cx="{{pupilR}}" cy="{{pupilY}}" r="2.6" fill="#2F3136" opacity="{{o.pupils}}"></circle>
+      </g>
+      <g opacity="{{o.half}}">
+        <path d="{{halfL}}" fill="#F3EEE4"></path>
+        <path d="{{halfR}}" fill="#F3EEE4"></path>
+      </g>
+      <g opacity="{{o.closed}}">
+        <path d="{{closedL}}" fill="none" stroke="#F3EEE4" stroke-width="2.6" stroke-linecap="round"></path>
+        <path d="{{closedR}}" fill="none" stroke="#F3EEE4" stroke-width="2.6" stroke-linecap="round"></path>
+      </g>
+      <ellipse cx="{{cheekL}}" cy="{{cheekY}}" rx="8" ry="4.5" fill="#F2A93B" opacity="{{o.cheeks}}"></ellipse>
+      <ellipse cx="{{cheekR}}" cy="{{cheekY}}" rx="8" ry="4.5" fill="#F2A93B" opacity="{{o.cheeks}}"></ellipse>
+    </g>
+  </g>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["steady","easy","resting","curious"],"default":"steady"},"handle":{"editor":"enum","options":["arch","tall","chunky"],"default":"arch"},"accent":{"editor":"enum","options":["cheeks","grip","none"],"default":"cheeks"},"eyes":{"editor":"enum","options":["ovals","pupils","dots"],"default":"ovals"},"bodyW":{"editor":"float","min":0.8,"max":1.2,"step":0.02,"default":1},"bodyH":{"editor":"float","min":0.8,"max":1.1,"step":0.02,"default":1},"silhouette":{"editor":"boolean","default":false},"size":{"editor":"int","min":16,"max":400,"default":200},"$preview":{"width":200,"height":200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const mood = p.mood ?? 'steady';
+    const handle = p.handle ?? 'arch';
+    const accent = p.accent ?? 'cheeks';
+    const eyes = p.eyes ?? 'ovals';
+    const sx = parseFloat(p.bodyW ?? 1) || 1;
+    const sy = parseFloat(p.bodyH ?? 1) || 1;
+    const sil = p.silhouette === true || p.silhouette === 'true';
+    const size = parseInt(p.size ?? 200, 10) || 200;
+
+    const handles = {
+      arch:   { d: 'M64 96 C 56 70, 60 30, 100 30 C 140 30, 144 70, 136 96 L 116 92 C 120 72, 118 52, 100 52 C 82 52, 80 72, 84 92 Z', grip: 'M78 48 Q 100 32 122 48' },
+      tall:   { d: 'M64 96 C 54 60, 62 18, 100 18 C 138 18, 146 60, 136 96 L 116 92 C 122 66, 116 42, 100 42 C 84 42, 78 66, 84 92 Z', grip: 'M80 36 Q 100 21 120 36' },
+      chunky: { d: 'M58 100 C 50 72, 62 38, 100 38 C 138 38, 150 72, 142 100 L 114 92 C 118 76, 114 62, 100 62 C 86 62, 82 76, 86 92 Z', grip: 'M76 58 Q 100 40 124 58' }
+    };
+    const h = handles[handle] || handles.arch;
+
+    const c = sil
+      ? { body: '#1C1C1E', handle: '#1C1C1E', base: '#1C1C1E', rim: '#1C1C1E' }
+      : { body: '#34363C', handle: '#2A2C31', base: '#222428', rim: '#50545C' };
+
+    const scaleT = 'translate(100 182) scale(' + sx + ' ' + sy + ') translate(-100 -182)';
+    const moods = {
+      steady:  { t: '', shadow: { cx: 100, rx: 54 * sx } },
+      easy:    { t: 'translate(100 182) scale(1.08 0.88) translate(-100 -182)', shadow: { cx: 100, rx: 62 * sx } },
+      resting: { t: 'translate(0 -10) rotate(-90 100 128)', shadow: { cx: 100, rx: 74 } },
+      curious: { t: 'rotate(13 142 182)', shadow: { cx: 116, rx: 40 * sx } }
+    };
+    const m = moods[mood] || moods.steady;
+
+    // Face sits low on the body (baby-schema proportions), placed in the scaled body's space.
+    const fy = (y) => 182 - (182 - y) * sy;
+    const fx = (x) => 100 + (x - 100) * sx;
+    const ey = fy(140);
+    const lx = fx(82), rx = fx(118);
+    const dims = { ovals: [4.6, 6.6], pupils: [5.6, 7.2], dots: [3.8, 3.8] }[eyes] || [4.6, 6.6];
+    const openEyes = mood === 'steady' || mood === 'curious';
+    const lens = (x) => 'M' + (x - 5.5) + ' ' + ey + ' Q ' + x + ' ' + (ey + 9) + ' ' + (x + 5.5) + ' ' + ey + ' Z';
+    const arc = (x) => 'M' + (x - 6) + ' ' + ey + ' Q ' + x + ' ' + (ey + 4) + ' ' + (x + 6) + ' ' + ey;
+    const on = (b) => (b ? 1 : 0);
+
+    return {
+      px: size + 'px',
+      c,
+      handlePath: h.d,
+      gripPath: h.grip,
+      shapeTransform: scaleT,
+      moodTransform: m.t,
+      shadow: m.shadow,
+      shadowOpacity: sil ? 0 : 0.12,
+      eyeShift: mood === 'curious' ? 'translate(4 -3)' : '',
+      eyeL: lx, eyeR: rx, eyeY: ey, eyeRx: dims[0], eyeRy: dims[1],
+      pupilL: lx + 1.2, pupilR: rx + 1.2, pupilY: ey + 2,
+      halfL: lens(lx), halfR: lens(rx),
+      closedL: arc(lx), closedR: arc(rx),
+      cheekL: fx(68), cheekR: fx(132), cheekY: fy(153),
+      o: {
+        face: on(!sil),
+        open: on(openEyes),
+        pupils: on(eyes === 'pupils'),
+        half: on(mood === 'easy'),
+        closed: on(mood === 'resting'),
+        cheeks: on(accent === 'cheeks'),
+        grip: on(accent === 'grip' && !sil)
+      },
+      label: sil ? 'Kettlebell silhouette' : 'Bell, a cast-iron kettlebell character, ' + ({ steady: 'steady', easy: 'taking it easy', resting: 'resting', curious: 'curious' }[mood] || mood)
+    };
+  }
+}
+</script>
+</body>
+</html>
