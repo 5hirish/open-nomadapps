@@ -31,6 +31,12 @@ body{margin:0}
         <circle cx="{{pupilL}}" cy="{{pupilY}}" r="2.6" fill="#2F3136" opacity="{{o.pupils}}"></circle>
         <circle cx="{{pupilR}}" cy="{{pupilY}}" r="2.6" fill="#2F3136" opacity="{{o.pupils}}"></circle>
       </g>
+      <g opacity="{{o.wide}}">
+        <circle cx="{{eyeL}}" cy="{{eyeY}}" r="9" fill="#F3EEE4"></circle>
+        <circle cx="{{eyeR}}" cy="{{eyeY}}" r="9" fill="#F3EEE4"></circle>
+        <circle cx="{{eyeL}}" cy="{{eyeY}}" r="3.2" fill="#1E1B22"></circle>
+        <circle cx="{{eyeR}}" cy="{{eyeY}}" r="3.2" fill="#1E1B22"></circle>
+      </g>
       <g opacity="{{o.half}}">
         <path d="{{halfL}}" fill="#F3EEE4"></path>
         <path d="{{halfR}}" fill="#F3EEE4"></path>
@@ -39,6 +45,23 @@ body{margin:0}
         <path d="{{closedL}}" fill="none" stroke="#F3EEE4" stroke-width="2.6" stroke-linecap="round"></path>
         <path d="{{closedR}}" fill="none" stroke="#F3EEE4" stroke-width="2.6" stroke-linecap="round"></path>
       </g>
+      <g opacity="{{o.happy}}">
+        <path d="{{happyL}}" fill="none" stroke="#F3EEE4" stroke-width="3" stroke-linecap="round"></path>
+        <path d="{{happyR}}" fill="none" stroke="#F3EEE4" stroke-width="3" stroke-linecap="round"></path>
+      </g>
+      <g opacity="{{o.squint}}">
+        <path d="{{squintL}}" fill="none" stroke="#F3EEE4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="{{squintR}}" fill="none" stroke="#F3EEE4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </g>
+      <g opacity="{{o.yawn}}">
+        <ellipse cx="{{mouthX}}" cy="{{mouthY}}" rx="8.5" ry="11.5" fill="#140E10" stroke="#F3EEE4" stroke-width="2"></ellipse>
+        <ellipse cx="{{mouthX}}" cy="{{tongueY}}" rx="5.5" ry="3.5" fill="#E8806E"></ellipse>
+      </g>
+      <g opacity="{{o.lol}}">
+        <path d="{{lolPath}}" fill="#140E10" stroke="#F3EEE4" stroke-width="2" stroke-linejoin="round"></path>
+        <ellipse cx="{{mouthX}}" cy="{{lolTongueY}}" rx="7" ry="3.8" fill="#E8806E"></ellipse>
+      </g>
+      <ellipse cx="{{mouthX}}" cy="{{mouthY}}" rx="4.8" ry="6.2" fill="#140E10" stroke="#F3EEE4" stroke-width="2" opacity="{{o.shock}}"></ellipse>
       <ellipse cx="{{cheekL}}" cy="{{cheekY}}" rx="8" ry="4.5" fill="#F2A93B" opacity="{{o.cheeks}}"></ellipse>
       <ellipse cx="{{cheekR}}" cy="{{cheekY}}" rx="8" ry="4.5" fill="#F2A93B" opacity="{{o.cheeks}}"></ellipse>
     </g>
@@ -46,13 +69,14 @@ body{margin:0}
 </svg>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["steady","easy","resting","curious"],"default":"steady"},"handle":{"editor":"enum","options":["arch","tall","chunky"],"default":"arch"},"accent":{"editor":"enum","options":["cheeks","grip","none"],"default":"cheeks"},"eyes":{"editor":"enum","options":["ovals","pupils","dots"],"default":"ovals"},"bodyW":{"editor":"float","min":0.8,"max":1.2,"step":0.02,"default":1},"bodyH":{"editor":"float","min":0.8,"max":1.1,"step":0.02,"default":1},"silhouette":{"editor":"boolean","default":false},"size":{"editor":"int","min":16,"max":400,"default":200},"$preview":{"width":200,"height":200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["steady","easy","resting","curious"],"default":"steady"},"expression":{"editor":"enum","options":["none","pleased","shy","yawn","lol","shock"],"default":"none"},"handle":{"editor":"enum","options":["arch","tall","chunky"],"default":"arch"},"accent":{"editor":"enum","options":["none","grip","cheeks"],"default":"none"},"eyes":{"editor":"enum","options":["ovals","pupils","dots"],"default":"ovals"},"bodyW":{"editor":"float","min":0.8,"max":1.2,"step":0.02,"default":1},"bodyH":{"editor":"float","min":0.8,"max":1.1,"step":0.02,"default":1},"silhouette":{"editor":"boolean","default":false},"size":{"editor":"int","min":16,"max":400,"default":200},"$preview":{"width":200,"height":200}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props;
     const mood = p.mood ?? 'steady';
+    const expr = p.expression ?? 'none';
     const handle = p.handle ?? 'arch';
-    const accent = p.accent ?? 'cheeks';
+    const accent = p.accent ?? 'none';
     const eyes = p.eyes ?? 'ovals';
     const sx = parseFloat(p.bodyW ?? 1) || 1;
     const sy = parseFloat(p.bodyH ?? 1) || 1;
@@ -77,17 +101,36 @@ class Component extends DCLogic {
       resting: { t: 'translate(0 -10) rotate(-90 100 128)', shadow: { cx: 100, rx: 74 } },
       curious: { t: 'rotate(13 142 182)', shadow: { cx: 116, rx: 40 * sx } }
     };
-    const m = moods[mood] || moods.steady;
+    // Expressions are rare moments; they override the mood's pose.
+    const exprPose = {
+      pleased: { t: 'translate(100 182) scale(1.03 0.97) translate(-100 -182)', shadow: { cx: 100, rx: 56 * sx } },
+      shy:   { t: 'translate(100 182) scale(1.04 0.94) translate(-100 -182) rotate(-5 100 182)', shadow: { cx: 98, rx: 56 * sx } },
+      yawn:  { t: 'translate(100 182) scale(0.97 1.05) translate(-100 -182)', shadow: { cx: 100, rx: 52 * sx } },
+      lol:   { t: 'rotate(-7 100 182)', shadow: { cx: 96, rx: 54 * sx } },
+      shock: { t: 'translate(100 182) scale(0.93 1.09) translate(-100 -182)', shadow: { cx: 100, rx: 48 * sx } }
+    };
+    const m = exprPose[expr] || moods[mood] || moods.steady;
 
     // Face sits low on the body (baby-schema proportions), placed in the scaled body's space.
     const fy = (y) => 182 - (182 - y) * sy;
     const fx = (x) => 100 + (x - 100) * sx;
-    const ey = fy(140);
+    const ey = fy(expr === 'none' ? 140 : 134);
     const lx = fx(82), rx = fx(118);
     const dims = { ovals: [4.6, 6.6], pupils: [5.6, 7.2], dots: [3.8, 3.8] }[eyes] || [4.6, 6.6];
-    const openEyes = mood === 'steady' || mood === 'curious';
+
+    let eyeMode;
+    if (expr === 'pleased') eyeMode = 'happy';
+    else if (expr === 'shy') eyeMode = 'open';
+    else if (expr === 'yawn') eyeMode = 'closed';
+    else if (expr === 'lol') eyeMode = 'squint';
+    else if (expr === 'shock') eyeMode = 'wide';
+    else eyeMode = { steady: 'open', curious: 'open', easy: 'half', resting: 'closed' }[mood] || 'open';
+
     const lens = (x) => 'M' + (x - 5.5) + ' ' + ey + ' Q ' + x + ' ' + (ey + 9) + ' ' + (x + 5.5) + ' ' + ey + ' Z';
     const arc = (x) => 'M' + (x - 6) + ' ' + ey + ' Q ' + x + ' ' + (ey + 4) + ' ' + (x + 6) + ' ' + ey;
+    const happy = (x) => 'M' + (x - 6.5) + ' ' + (ey + 3) + ' Q ' + x + ' ' + (ey - 7) + ' ' + (x + 6.5) + ' ' + (ey + 3);
+    const squint = (x, dir) => 'M' + (x - 6 * dir) + ' ' + (ey - 6) + ' L ' + (x + 6 * dir) + ' ' + ey + ' L ' + (x - 6 * dir) + ' ' + (ey + 6);
+    const my = fy(158);
     const on = (b) => (b ? 1 : 0);
 
     return {
@@ -99,22 +142,33 @@ class Component extends DCLogic {
       moodTransform: m.t,
       shadow: m.shadow,
       shadowOpacity: sil ? 0 : 0.12,
-      eyeShift: mood === 'curious' ? 'translate(4 -3)' : '',
+      eyeShift: expr === 'shy' ? 'translate(-5 4)' : ((expr === 'none' && mood === 'curious') ? 'translate(4 -3)' : ''),
       eyeL: lx, eyeR: rx, eyeY: ey, eyeRx: dims[0], eyeRy: dims[1],
       pupilL: lx + 1.2, pupilR: rx + 1.2, pupilY: ey + 2,
       halfL: lens(lx), halfR: lens(rx),
       closedL: arc(lx), closedR: arc(rx),
+      happyL: happy(lx), happyR: happy(rx),
+      squintL: squint(lx, -1), squintR: squint(rx, 1),
+      mouthX: 100, mouthY: my, tongueY: my + 6,
+      lolPath: 'M' + (100 - 14) + ' ' + (my - 6) + ' L ' + (100 + 14) + ' ' + (my - 6) + ' Q ' + (100 + 13) + ' ' + (my + 12) + ' 100 ' + (my + 13) + ' Q ' + (100 - 13) + ' ' + (my + 12) + ' ' + (100 - 14) + ' ' + (my - 6) + ' Z',
+      lolTongueY: my + 7,
       cheekL: fx(68), cheekR: fx(132), cheekY: fy(153),
       o: {
         face: on(!sil),
-        open: on(openEyes),
+        open: on(eyeMode === 'open'),
         pupils: on(eyes === 'pupils'),
-        half: on(mood === 'easy'),
-        closed: on(mood === 'resting'),
-        cheeks: on(accent === 'cheeks'),
+        wide: on(eyeMode === 'wide'),
+        half: on(eyeMode === 'half'),
+        closed: on(eyeMode === 'closed'),
+        happy: on(eyeMode === 'happy'),
+        squint: on(eyeMode === 'squint'),
+        yawn: on(expr === 'yawn'),
+        lol: on(expr === 'lol'),
+        shock: on(expr === 'shock'),
+        cheeks: on(accent === 'cheeks' || expr === 'pleased' || expr === 'shy' || expr === 'lol'),
         grip: on(accent === 'grip' && !sil)
       },
-      label: sil ? 'Kettlebell silhouette' : 'Bell, a cast-iron kettlebell character, ' + ({ steady: 'steady', easy: 'taking it easy', resting: 'resting', curious: 'curious' }[mood] || mood)
+      label: sil ? 'Kettlebell silhouette' : 'Bell, a cast-iron kettlebell character, ' + (expr !== 'none' ? ({ pleased: 'pleased', shy: 'shy', yawn: 'yawning', lol: 'laughing', shock: 'surprised' }[expr]) : ({ steady: 'steady', easy: 'taking it easy', resting: 'resting', curious: 'curious' }[mood] || mood))
     };
   }
 }

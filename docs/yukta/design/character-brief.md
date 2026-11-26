@@ -42,14 +42,19 @@ Sūtra 2.46 (*sthira sukham āsanam*, "steady and at ease"); to be checked again
 - Sits low and wide. The proportions alone should say "steady".
 - Small, simple limbs at most (or none). If limbs exist, they are stubs, not arms with hands.
 
-**Face**
-- Two small eyes. No mouth, no eyebrows.
-- Feeling comes from pose and tilt, not from the face.
+**Face** (decided 26 November 2026, anime rules)
+- Two eyes, **oval by default**. The eyes are expressive and change shape with feeling (half-closed,
+  closed, happy arcs, squeezed, wide). No eyebrows.
+- **No mouth by default.** A mouth appears only for a yawn, a big laugh or a shock, as in anime.
+- Most feeling still comes from pose and weight; the face supports it.
 
 **Colour**
 - Body: matte cast-iron charcoal.
-- One accent: saffron, for cheeks or a grip-tape band on the handle. The saffron nods to the
-  Indian roots of the name.
+- Saffron is the emotional and accessory colour, never the body. The saffron nods to the Indian
+  roots of the name:
+  - **Saffron blush** on the cheeks appears with feeling: pleased or shy (and a big laugh). It is
+    not on by default.
+  - **Saffron grip tape** on the handle is an **accessory**, not identity: it can be worn or not.
 - Works in one colour (monochrome) and in both light and dark appearance.
 
 **Moods through weight, not props**
@@ -77,22 +82,40 @@ identity stays fixed.
 | Tall (Lantern) | Curious | Stretches up and leans onto one edge |
 | Tipped | Resting | Rolls onto its side; the handle becomes a crescent moon |
 
-**Fixed identity** (proposed; Shirish to confirm): charcoal cast iron, saffron grip tape on the
-handle, oval eyes, no mouth. Cheeks are dropped so the grip tape is the single accent and the
-signature that survives at 24 px.
+**Fixed identity** (decided 26 November 2026): charcoal cast iron, the kettlebell silhouette, oval
+eyes by default, no mouth by default. Everything else (blush, grip tape, mouth, eye shapes) comes
+and goes with feeling or as an accessory.
 
 **Motion rules:** slow and heavy, because it is cast iron. Squash a little before every stretch
 (anticipation), settle with one small overshoot, never bounce twice. Transitions follow the
 data: a lever going off sinks Bell to squat; a quiet night tips it over. The illustrator's model
 sheet should include the in-between shapes so the morph can be animated (Lottie).
 
+## Expressions (decided 26 November 2026)
+
+| Expression | Eyes | Mouth | Saffron blush | When it appears |
+|------------|------|-------|---------------|-----------------|
+| Default | Ovals | None | No | Most of the time |
+| Take it easy | Half-closed | None | No | A lever is off |
+| Resting | Closed arcs | None | No | Night, sleep |
+| Pleased | Happy arcs | None | Yes | Onboarding finished, Health access granted |
+| Shy | Ovals, looking down and aside | None | Yes | About screen, being thanked for a tip |
+| Yawn | Closed | Tall open oval | No | The night widget, tipping into rest |
+| LOL | Squeezed (> <) | Big open laugh | Yes | Easter egg: tapping Bell on About |
+| Shock | Wide, small pupils | Small "o" | No | Input sanity checks ("9,000 kcal? Did you mean 900?") |
+
+Rare moments stay rare. None of them is ever about the person's body, weight or a score: Bell is
+never pleased by weight loss and never shocked by a weigh-in.
+
 ## What Bell never does
 
 - Speak for your body ("you feel great", "your body thanks you").
-- Cheer a workout, celebrate a number, or look disappointed.
+- Cheer a workout, celebrate a number, or look disappointed. The rare mouth expressions are never
+  reactions to the person's data about their body.
 - Nag, ask questions to keep you in the app, or have speech bubbles.
 - Appear above the weekly answer or on top of numbers.
-- Wear trend props (sweatbands, tea cups, "Zzz", stars) to explain a mood.
+- Wear trend props (sweatbands, tea cups, "Zzz", stars) to explain a mood. The saffron grip tape
+  is the one accessory, because a real kettlebell has it.
 
 ## Where Bell appears
 
