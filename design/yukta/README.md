@@ -11,7 +11,7 @@ native iOS look, system fonts. **Last pulled:** 19 November 2026.
 | `Main.dc.html` | **Interactive iPhone prototype** (390×844). This week, Quick add, Weigh in, the Sleep lever with its evidence, and About (Bhagavad Gītā 6.17) |
 | `Research-GoogleHealth.dc.html` | UX critique of Google Health, the Fitbit app's successor: 8 real screens from healthapp.google, 5 annotated redraws, 17 problems, 2 keepers, what Yukta does instead |
 | `Research-GentlerStreak.dc.html` | UX critique of Gentler Streak: 12 real screens from gentlerstories.com, 5 annotated redraws, 10 problems, 5 keepers, what Yukta takes and avoids |
-| `Character-Bell.dc.html` | Mascot exploration, round 2, following [the character brief](../../docs/yukta/design/character-brief.md): 12 silhouettes and three concepts (Planted, Grip, Lantern) in four moods, small sizes and app icons |
+| `Character-Bell.dc.html` | Mascot exploration, round 2, following [the character brief](../../docs/yukta/design/character-brief.md): 12 silhouettes and three concepts (Planted, Grip, Lantern) in four moods, small sizes and app icons, and how they combine into one character's range of body |
 | `Bell.dc.html` | The Bell component the character board uses (props: mood, handle, accent, eyes, body width and height, silhouette) |
 
 The written versions of both reviews, with full source links, are in

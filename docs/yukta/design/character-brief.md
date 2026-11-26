@@ -63,6 +63,29 @@ Sūtra 2.46 (*sthira sukham āsanam*, "steady and at ease"); to be checked again
 
 No sad, worried, disappointed or celebrating Bell. Being behind is information, not failure.
 
+## One character, a range of body (decided 26 November 2026)
+
+Round 2 explored three concepts: **Planted** (squat body, chunky handle), **Grip** (classic
+proportions, arch handle) and **Lantern** (taller body, tall handle). Shirish chose all three as
+**one character's squash and stretch**, not three options. The body moves between them; the
+identity stays fixed.
+
+| Body | Mood | What happens |
+|------|------|--------------|
+| Squat (Planted) | Take it easy | Sinks and widens, eyes half-closed |
+| Classic (Grip) | Steady | The resting shape everything returns to |
+| Tall (Lantern) | Curious | Stretches up and leans onto one edge |
+| Tipped | Resting | Rolls onto its side; the handle becomes a crescent moon |
+
+**Fixed identity** (proposed; Shirish to confirm): charcoal cast iron, saffron grip tape on the
+handle, oval eyes, no mouth. Cheeks are dropped so the grip tape is the single accent and the
+signature that survives at 24 px.
+
+**Motion rules:** slow and heavy, because it is cast iron. Squash a little before every stretch
+(anticipation), settle with one small overshoot, never bounce twice. Transitions follow the
+data: a lever going off sinks Bell to squat; a quiet night tips it over. The illustrator's model
+sheet should include the in-between shapes so the morph can be animated (Lottie).
+
 ## What Bell never does
 
 - Speak for your body ("you feel great", "your body thanks you").
@@ -87,8 +110,9 @@ learning. Nowhere else in v1.
 ## Deliverables
 
 1. **Silhouette exploration:** 12 or more black thumbnails varying proportion, handle and base.
-2. **Three concepts** from the chosen silhouettes, then revisions on one.
-3. **Model sheet:** front, three-quarter and side; construction shapes shown.
+2. **The three body states** (squat, classic, tall) as one character, then revisions.
+3. **Model sheet:** front, three-quarter and side; construction shapes shown; in-betweens for the
+   squat-to-tall morph.
 4. **Four mood poses** (steady, take it easy, resting, curious).
 5. **App icon** (1024 px master) and a **small-size test** at 24, 32 and 64 px.
 6. **Monochrome version** and light and dark backgrounds.

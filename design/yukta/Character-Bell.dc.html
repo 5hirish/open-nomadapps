@@ -13,7 +13,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 1680px; height: 1760px; box-sizing: border-box; padding: 48px 36px; background: #F6F1EA; color: #1C1C1E; font-family: Inter, -apple-system, system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px;">
+<div style="width: 1680px; height: 2120px; box-sizing: border-box; padding: 48px 36px; background: #F6F1EA; color: #1C1C1E; font-family: Inter, -apple-system, system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px;">
 
   <header style="display: flex; flex-direction: column; gap: 8px; max-width: 1180px;">
     <span style="font-size: 14px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: #6B5F52;">Character exploration · Round 2 · following docs/yukta/design/character-brief.md</span>
@@ -88,6 +88,39 @@ body{margin:0}
     </div>
   </section>
 
+  <section aria-label="One Bell, a range of body" style="background: #FFFFFF; border-radius: 20px; padding: 24px 28px; display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px;">
+      <h2 style="margin: 0; font-size: 26px; font-weight: 700;">3 · One Bell, a range of body</h2>
+      <span style="font-size: 14px; color: #6B5F52; max-width: 820px; text-align: right;">The three concepts are one character's squash and stretch. The body moves between them; the identity stays fixed: charcoal cast iron, saffron grip tape, oval eyes, no mouth.</span>
+    </div>
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr); gap: 12px; align-items: center;">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+        <dc-import name="Bell" body-w="1.1" body-h="0.92" handle="chunky" mood="easy" accent="grip" eyes="ovals" size="170" hint-size="170px,170px"></dc-import>
+        <strong style="font-size: 15px;">Squat · Planted body</strong>
+        <span style="font-size: 13px; color: #5E5E63; text-align: center;">Take it easy: sinks, widens, eyes half-closed</span>
+      </div>
+      <svg width="40" height="20" viewBox="0 0 40 20" aria-hidden="true" style="justify-self: center;"><path d="M2 10 H34 M26 3 L35 10 L26 17" fill="none" stroke="#B9AD9E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+        <dc-import name="Bell" handle="arch" mood="steady" accent="grip" eyes="ovals" size="170" hint-size="170px,170px"></dc-import>
+        <strong style="font-size: 15px;">Classic · Grip body</strong>
+        <span style="font-size: 13px; color: #5E5E63; text-align: center;">Steady: the resting shape everything returns to</span>
+      </div>
+      <svg width="40" height="20" viewBox="0 0 40 20" aria-hidden="true" style="justify-self: center;"><path d="M2 10 H34 M26 3 L35 10 L26 17" fill="none" stroke="#B9AD9E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+        <dc-import name="Bell" body-w="0.94" body-h="1.04" handle="tall" mood="curious" accent="grip" eyes="ovals" size="170" hint-size="170px,170px"></dc-import>
+        <strong style="font-size: 15px;">Tall · Lantern body</strong>
+        <span style="font-size: 13px; color: #5E5E63; text-align: center;">Curious: stretches up and leans onto one edge</span>
+      </div>
+      <svg width="40" height="20" viewBox="0 0 40 20" aria-hidden="true" style="justify-self: center;"><path d="M2 10 H34 M26 3 L35 10 L26 17" fill="none" stroke="#B9AD9E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+        <dc-import name="Bell" handle="arch" mood="resting" accent="grip" eyes="ovals" size="170" hint-size="170px,170px"></dc-import>
+        <strong style="font-size: 15px;">Tipped</strong>
+        <span style="font-size: 13px; color: #5E5E63; text-align: center;">Resting: rolls onto its side, the handle becomes the moon</span>
+      </div>
+    </div>
+    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3A3A3C;">Motion rules: slow and heavy (it is cast iron). Squash a little before every stretch (anticipation), settle with one small overshoot, never bounce twice. Transitions follow the data: a lever going off sinks Bell to squat; a quiet night tips it over.</p>
+  </section>
+
   <section aria-label="Checked against the brief" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;">
     <div style="background: #FFFFFF; border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px;">
       <h3 style="margin: 0; font-size: 18px; font-weight: 700;">What follows the brief</h3>
@@ -100,7 +133,7 @@ body{margin:0}
   </section>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1680,"height":1760}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1680,"height":2120}}'>
 class Component extends DCLogic {
   renderVals() {
     return { yes: true };
