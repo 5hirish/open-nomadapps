@@ -9,7 +9,7 @@ native iOS look, system fonts. **Last pulled:** 19 November 2026.
 |------|------------|
 | `canvas.json` | Layout of the three boards |
 | `Main.dc.html` | **Interactive iPhone prototype** (390×844). This week, Quick add, Weigh in, the Sleep lever with its evidence, and About (Bhagavad Gītā 6.17) |
-| `Research-GoogleHealth.dc.html` | UX critique of Google Health, the Fitbit app's successor: 5 annotated screens, 17 problems, 2 keepers, what Yukta does instead |
+| `Research-GoogleHealth.dc.html` | UX critique of Google Health, the Fitbit app's successor: 8 real screens from healthapp.google, 5 annotated redraws, 17 problems, 2 keepers, what Yukta does instead |
 | `Research-GentlerStreak.dc.html` | UX critique of Gentler Streak: 12 real screens from gentlerstories.com, 5 annotated redraws, 10 problems, 5 keepers, what Yukta takes and avoids |
 | `Character-Bell.dc.html` | Mascot exploration, round 2, following [the character brief](../../docs/yukta/design/character-brief.md): 12 silhouettes and three concepts (Planted, Grip, Lantern) in four moods, small sizes and app icons |
 | `Bell.dc.html` | The Bell component the character board uses (props: mood, handle, accent, eyes, body width and height, silhouette) |
@@ -29,9 +29,9 @@ The prototype's Tweaks panel switches:
 ## Provenance and rules
 
 - **All data is synthetic** (about 80 kg, losing 0.5% a week, 2,000 kcal target, 130 g protein).
-  The Google Health board is a schematic redraw with personal values replaced by placeholders
-  such as `[time]`. The Gentler Streak board shows the company's own marketing screens (canvas
-  assets; copies in `docs/yukta/research/gentler-streak/`), credited and shown for critique.
+  Both research boards show the company's own marketing screens (canvas assets; copies in
+  `docs/yukta/research/`), credited and shown for critique. The Google Health redraws replace
+  personal values from a live account with placeholders such as `[time]`.
 - **The boards need the canvas runtime.** Each `.dc.html` loads `./support.js`, which the design
   canvas serves and this repo does not include, so the files don't render when opened straight
   from disk. Open them through the canvas link above; the files here are the reviewable source.

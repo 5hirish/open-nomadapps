@@ -8,6 +8,21 @@ replaced the Fitbit app on 19 May 2026. The visual version is the board
 weight, iPhone, Fitbit Air) wants to know whether they are on track and what to change. The app
 never connects weight, intake and expenditure, and it steers people toward its paid AI coach.
 
+## The real screens
+
+From [healthapp.google](https://healthapp.google/), Google's marketing site, © Google, shown here for critique. Tags match the findings below. (The findings themselves were made on a live account; those screens are not reproduced because they hold personal data.)
+
+| Screen | Finding | What it shows |
+|--------|---------|---------------|
+| <img src="../research/google-health/gh-035.png" alt="Google Health, Sleep spotlight" width="220"><br>Sleep spotlight | 16, 17, 6 | "Less than ideal" score beside "Goal met"; "Say more about my sleep" plus the floating coach button |
+| <img src="../research/google-health/gh-078.png" alt="Google Health, Coach chat" width="220"><br>Coach chat | 14, 15 | "Your readiness tends to peak at this point in your cycle. Enjoy the extra boost today!" above "not for medical advice" |
+| <img src="../research/google-health/gh-026.png" alt="Google Health, Sleep summary" width="220"><br>Sleep summary | 14 | "You got 7h 14m sleep and a fair sleep score", then "Say more about my sleep" |
+| <img src="../research/google-health/gh-013.png" alt="Google Health, Coach tip" width="220"><br>Coach tip | 15 | "Try eating magnesium-rich foods… They can improve those symptoms", with no source |
+| <img src="../research/google-health/gh-044.png" alt="Google Health, Coach answer" width="220"><br>Coach answer | 15 | "These symptoms often delay deep sleep", with no source |
+| <img src="../research/google-health/gh-001.png" alt="Google Health, Vitals card" width="220"><br>Vitals card | 4 | "Vitals · 5 tracked": which five? |
+| <img src="../research/google-health/gh-080.png" alt="Google Health, Ask coach" width="220"><br>Ask coach | 6 | The paid coach as the biggest button |
+| <img src="../research/google-health/gh-038.png" alt="Google Health, Coach plan" width="220"><br>Coach plan | Mixed | A concrete step ("Morning pace training, 25 min"), but only from the paid coach |
+
 ## What users say
 
 - **Cluttered and AI-first.** Reviewers call it busier and more cluttered than the Fitbit app;
@@ -63,6 +78,8 @@ never connects weight, intake and expenditure, and it steers people toward its p
 | Unsourced claims (15) | Every "Why it matters" claim cites its study and strength |
 
 ## Sources
+
+- Google Health marketing site (real screens): https://healthapp.google/, https://healthapp.google/google-health-coach
 
 - Google Health Help Center, changes in the app: https://support.google.com/googlehealth/answer/17068213?hl=en
 - TechRadar, "unbelievably bad": https://www.techradar.com/health-fitness/fitness-apps/google-health-is-getting-heat-for-being-unbelievably-bad-after-replacing-the-fitbit-app-but-google-says-fixes-are-coming
